@@ -11,6 +11,7 @@
 #   - se o SUAP não responde (fora da rede do IFBA), ele sai sem erro;
 #   - se a lista foi atualizada há poucos dias, ele sai sem fazer nada;
 #   - se nada mudou no SUAP, ele não cria commit;
+#   - se há commit local fora do remoto, ele para: o push o publicaria junto;
 #   - ele só versiona a lista (ID + nome). O CSV do DGP tem dados pessoais e
 #     continua fora do git.
 #
@@ -71,6 +72,13 @@ fi
 
 # ── 3. Sincroniza antes de escrever ──────────────────────────────────────────
 git pull --rebase --autostash
+
+# O `git push` do passo 5 leva tudo o que está no branch, e o remoto é público.
+if [[ -n "$(git log --oneline '@{u}..')" ]]; then
+  log "ERRO: há commits locais fora do remoto. Não publico por cima deles:"
+  git log --oneline '@{u}..'
+  exit 1
+fi
 
 # ── 4. Gera a lista a partir do SUAP ─────────────────────────────────────────
 PY="$(escolher_python)" || {

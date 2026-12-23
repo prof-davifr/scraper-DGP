@@ -53,7 +53,8 @@ app.get('/health', (_req, res) => {
     res.json({ status: 'ok', port: PORT });
 });
 
-app.listen(PORT, () => {
+// Só nesta máquina: sem o endereço, o Express atende toda a rede local.
+app.listen(PORT, '127.0.0.1', () => {
     console.log(`\u{1F680} CORS Proxy running at http://localhost:${PORT}`);
     console.log(`\u{1F4A1} Use: http://localhost:${PORT}/proxy?url=<TARGET_URL>`);
 });
