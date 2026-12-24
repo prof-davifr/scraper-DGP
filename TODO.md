@@ -66,7 +66,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
 ## 📋 Backlog
 
 - [x] **Reexecutar a lista do SUAP — congelada desde 21/08/2026.**
-      `lista de grupos de pesquisa.txt` tem um único commit (`39f4807`, 21/08).
+      `lista de grupos de pesquisa.txt` tem um único commit (`5ad76a7`, 21/08).
       Grupo novo não entra na varredura. A rodada semanal revarre sempre os
       **mesmos 210 IDs**: grupo criado no SUAP depois dessa data é invisível para
       o dashboard, e grupo removido continua na base. Esta é a única etapa ainda
@@ -74,12 +74,12 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       cadência — cron local mensal com `./pipeline.sh --commit`, ou rodar
       `npm run listar` à mão e commitar só a lista.
       **Feito (conferido em 18/10/2026):** a cadência ficou no agendamento local
-      `systemd/grupos-dgp.timer` + `scripts/atualizar-lista.sh` (`fbf828b`,
+      `systemd/grupos-dgp.timer` + `scripts/atualizar-lista.sh` (`01253ba`,
       01/09): verifica todo dia, consulta o SUAP a cada 7 dias e só commita a
       lista se mudou de fato. Pelo journal, o SUAP foi consultado em 01/09,
       10/09, 17/09, 25/09, 03/10, 10/10 e 18/10 (nos outros dias, "fora de
-      alcance"). Commits da lista: `a00ea64` (01/09, só troca de ordem de dois
-      nomes iguais) e `7345b9e` (10/09, +1 grupo: "O Ensino de Inglês e Espanhol
+      alcance"). Commits da lista: `b2bb541` (01/09, só troca de ordem de dois
+      nomes iguais) e `3083905` (10/09, +1 grupo: "O Ensino de Inglês e Espanhol
       Sob a Perspectiva de Lingua Franca" → **211 grupos**). Rodada de
       18/10 07:09: 211 grupos, nenhuma mudança. Não reexecutei à mão: a rodada
       do próprio dia já estava feita.
@@ -89,7 +89,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       Push local a partir de clone desatualizado é rejeitado (ou o rebase manual
       desfaz a rodada automática). Falta inserir `git pull --rebase` — ou
       `--ff-only` com aborto explícito — antes do commit nos dois repos.
-      **Feito em 18/10/2026 (`0ff171e`):** com `--commit`, o pipeline faz
+      **Feito em 18/10/2026 (`9cbb3e8`):** com `--commit`, o pipeline faz
       `git pull --ff-only` nos dois repos antes de começar e, antes de commitar,
       faz `fetch` e exige `HEAD == @{u}`; se divergir, aborta sem commitar (sem
       rebase, para não desfazer a rodada automática). Falha de commit/push sai
@@ -101,7 +101,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       asserções de `cli/smoke.js` não cobrem **linhas de pesquisa nem INCTs**,
       que só um grupo ativo exercita. Escolher um grupo
       certificado e estável antes de trocar.
-      **Feito em 18/10/2026 (`610fd0e`):** novo
+      **Feito em 18/10/2026 (`646dd2b`):** novo
       `samples/espelhogrupo-certificado.html` (grupo `4621794625426448`, Química,
       Certificado desde 2013, mesmas contagens nas quatro coletas locais), com
       13 checagens novas no smoke (técnicos, parceiras e as 7 linhas de
@@ -116,7 +116,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       pública do DGP por instituição, o que dispensaria a credencial.
       **Análise (18/10/2026):** na prática a etapa já roda sozinha na máquina do
       assessor (item da lista do SUAP, acima), com a senha no cofre do sistema
-      (`9a0339f`). O limite é ela depender dessa máquina estar ligada e
+      (`9f734a6`). O limite é ela depender dessa máquina estar ligada e
       alcançar o SUAP: em set–out houve consulta mais ou menos semanal, com
       vários dias "fora de alcance". A consulta parametrizada pública do DGP
       existe (`dgp.cnpq.br/dgp/faces/consulta/consulta_parametrizada.jsf`, JSF
@@ -128,7 +128,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
 - [x] **Modo incremental: revarrer só os grupos novos/alterados, não os 210.**
       Custo atual medido no Actions: ~3 min por rodada, aceitável. Só vira
       prioridade se a lista crescer muito ou o DGP passar a limitar taxa.
-      **Feito em 18/10/2026 (`4223770`), opcional:** `node cli/coletar.js --base
+      **Feito em 18/10/2026 (`8053401`), opcional:** `node cli/coletar.js --base
       CSV_ANTERIOR [--max-idade-dias N]` reaproveita linhas coletadas há menos
       de N dias (padrão 7) e só busca os grupos novos, os que falharam e os de
       coleta antiga. "Alterado" não dá para saber sem baixar a página, então o
