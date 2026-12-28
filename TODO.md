@@ -145,3 +145,7 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       defeito de código a corrigir; falta só a confirmação institucional.
       Reconferido em 18/10/2026 com a lista de 211: os mesmos 3 nomes e zero IDs
       repetidos. Continua dependendo de alguém da PRPGI (ação externa).
+      Reconferido em 28/12/2026 com a lista de 213 (rodada do dia no SUAP): agora
+      são **4 nomes repetidos** (entrou "Grupo de Pesquisa em Ensino de Física e
+      Física - GPEFF", em 26/10, `742e7c1`), e zero IDs repetidos. A confirmação
+      na PRPGI continua pendente.
