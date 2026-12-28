@@ -137,15 +137,19 @@ pegar: 151 Certificado (−3), 30 Excluído (+1), 3 Aguardando certificação (+
       O workflow do dashboard continua com a varredura completa; usar o modo
       incremental lá exige guardar o CSV anterior (tem PII) entre rodadas, e
       isso é decisão do dono.
-- [ ] **Dedup de grupos por nome — confirmar cadastros duplicados na PRPGI.**
-      Verificado em 31/08: a lista tem **3 nomes repetidos**
-      ("Educação, Linguagens e Práxis Pedagógica", "Laboratório de Estudos Brasil
-      Profundo", "Modelagem matemática de processos biológicos em lodos
-      ativados") e **zero IDs repetidos**. Como a chave é o ID DGP, não há
-      defeito de código a corrigir; falta só a confirmação institucional.
-      Reconferido em 18/10/2026 com a lista de 211: os mesmos 3 nomes e zero IDs
-      repetidos. Continua dependendo de alguém da PRPGI (ação externa).
-      Reconferido em 28/12/2026 com a lista de 213 (rodada do dia no SUAP): agora
-      são **4 nomes repetidos** (entrou "Grupo de Pesquisa em Ensino de Física e
-      Física - GPEFF", em 26/10, `742e7c1`), e zero IDs repetidos. A confirmação
-      na PRPGI continua pendente.
+- [x] **Dedup de grupos por nome: a causa é o recadastro no DGP, e não um defeito.**
+      Encerrado em 28/12/2026. A lista de 213 grupos tem 4 nomes repetidos e zero IDs
+      repetidos; um quinto par só difere nas maiúsculas. Na coleta de 28/10/2026:
+
+      | Nome | ID excluído (último envio) | Outro ID |
+      |---|---|---|
+      | Educação, Linguagens e Práxis Pedagógica | 7975014917514202 (2018) | 1677076250644328, também excluído (2016) |
+      | Grupo de Pesquisa em Ensino de Física e Física - GPEFF | 1142307301313023 (2020) | 6118548063847052, certificado (2026) |
+      | Laboratório de Estudos Brasil Profundo | 9892012455616022 (2020) | 2049621618132544, certificado (2026) |
+      | Modelagem matemática de processos biológicos em lodos ativados | 3692079171691634 (2020) | 6738242333801413, certificado (2026) |
+      | Estudos interdisciplinares em saúde | 9590636745120973 (2017) | 0534065377114196, certificado (2026) |
+
+      O grupo foi excluído e cadastrado de novo com outro ID, e o SUAP lista os dois.
+      Nenhum nome tem dois grupos ativos. Não juntar por nome: a chave é o ID, e o
+      dashboard já conta os excluídos à parte. Só é problema se um dia dois grupos
+      **não excluídos** tiverem o mesmo nome; aí a PRPGI decide.
