@@ -44,12 +44,12 @@ check('Ano de formação', () => assert.strictEqual(data.anoFormacao, '2014'));
 check('Área', () => assert.strictEqual(data.area, 'Ciências Agrárias; Agronomia'));
 check('Instituição', () => assert.strictEqual(data.instituicao, 'Instituto Federal da Bahia - IFBA'));
 check('Unidade', () => assert.strictEqual(data.unidade, 'IFBA - Campus Salvador'));
-check('Líder', () => assert.strictEqual(data.lider, 'Jeferson Gabriel da Encarnação Coutinho'));
-check('Vice-líder', () => assert.strictEqual(data.viceLider, 'Aristides Fraga Lima Filho'));
+check('Líder', () => assert.strictEqual(data.lider, 'Olegário de Exemplo'));
+check('Vice-líder', () => assert.strictEqual(data.viceLider, 'Genésio do Ensaio'));
 check('RH pesquisadores=8', () => assert.strictEqual(data.pesquisadores, 8));
 check('RH estudantes=7', () => assert.strictEqual(data.estudantes, 7));
 check('Contato', () => assert.strictEqual(data.contato, 'contato@exemplo.invalid'));
-check('Nomes contêm o líder', () => assert.ok(data.pesquisadoresNomes.includes('Jeferson Gabriel')));
+check('Nomes contêm o líder', () => assert.ok(data.pesquisadoresNomes.includes('Olegário de Exemplo')));
 check('7 nomes de estudantes (= RH)', () =>
   assert.strictEqual(data.estudantesNomes.split('; ').length, data.estudantes, data.estudantesNomes));
 // Sem técnico, a tabela de membros fica vazia; o título "Técnicos" se repete na
@@ -69,8 +69,8 @@ if (fs.existsSync(certPath)) {
     check('[cert] Situação', () => assert.strictEqual(cert.situacao, 'Certificado'));
     check('[cert] Ano de formação', () => assert.strictEqual(cert.anoFormacao, '2006'));
     check('[cert] Área', () => assert.strictEqual(cert.area, 'Ciências Exatas e da Terra; Química'));
-    check('[cert] Líder', () => assert.strictEqual(cert.lider, 'Manuela Pedra Cardoso Brito'));
-    check('[cert] Vice-líder', () => assert.strictEqual(cert.viceLider, 'Joseina Moutinho Tavares'));
+    check('[cert] Líder', () => assert.strictEqual(cert.lider, 'Abelardo Amostra'));
+    check('[cert] Vice-líder', () => assert.strictEqual(cert.viceLider, 'Rosalva de Exemplo'));
     check('[cert] RH pesquisadores=20', () => assert.strictEqual(cert.pesquisadores, 20));
     check('[cert] RH estudantes=14', () => assert.strictEqual(cert.estudantes, 14));
     check('[cert] RH técnicos=1', () => assert.strictEqual(cert.tecnicos, 1));
@@ -79,10 +79,10 @@ if (fs.existsSync(certPath)) {
     check('[cert] 14 nomes de estudantes, não os 101 egressos', () => {
       const nomes = cert.estudantesNomes.split('; ');
       assert.strictEqual(nomes.length, 14, cert.estudantesNomes);
-      assert.ok(nomes.includes('Anna Victoria Alves da Silva'), cert.estudantesNomes);
+      assert.ok(nomes.includes('Belmiro Amostra'), cert.estudantesNomes);
     });
     check('[cert] nome do técnico', () =>
-      assert.strictEqual(cert.tecnicosNomes, 'Carina Soares do Nascimento'));
+      assert.strictEqual(cert.tecnicosNomes, 'Jacinto de Exemplo'));
     check('[cert] Instituições parceiras=3', () => assert.strictEqual(cert.instParceiras, 3));
     check('[cert] INCTs parceiras=0', () => assert.strictEqual(cert.inctsParceiras, 0));
     check('[cert] 7 linhas de pesquisa', () => {
@@ -91,6 +91,32 @@ if (fs.existsSync(certPath)) {
       assert.ok(linhas.includes('Catálise'), cert.linhasPesquisa);
       assert.ok(linhas.includes('Síntese de Compostos de Coordenação'), cert.linhasPesquisa);
     });
+  }
+}
+
+// As amostras são públicas: página nova salva do DGP entra com os nomes trocados.
+// Todo nome inventado termina numa destas palavras.
+{
+  const { JSDOM } = require('jsdom');
+  const INVENTADO = /(Exemplo|Amostra|Modelo|Ensaio|Maquete|Teste)$/;
+  for (const arquivo of fs.readdirSync(path.join(ROOT, 'samples')).filter((f) => f.endsWith('.html'))) {
+    const texto = fs.readFileSync(path.join(ROOT, 'samples', arquivo), 'utf-8');
+    const { lider, viceLider } = parseGroupPage(texto);
+    const nomes = [lider, viceLider];
+    // membros atuais e egressos; a tabela de indicadores tem a coluna "Total"
+    for (const tabela of new JSDOM(texto).window.document.querySelectorAll('table')) {
+      const cab = Array.from(tabela.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      if (!/^(Pesquisadores|Estudantes|Técnicos|Colaboradores)/.test(cab[0]) || cab.includes('Total')) continue;
+      for (const tr of tabela.querySelectorAll('tbody tr:not(.ui-datatable-empty-message)')) {
+        nomes.push(tr.querySelector('td').textContent.trim());
+      }
+    }
+    const reais = nomes.filter((n) => !INVENTADO.test(n)).length;
+    check(`[lgpd] ${arquivo}: só nomes inventados`, () => assert.strictEqual(reais, 0, `${reais} nome(s) fora do padrão`));
+    const contatos = (texto.match(/[\w.+-]+@[\w.-]+\.\w+/g) || []).filter((e) => !/@exemplo\.(br|invalid)$/.test(e)).length;
+    check(`[lgpd] ${arquivo}: só e-mail de exemplo`, () => assert.strictEqual(contatos, 0, `${contatos} e-mail(s)`));
+    const fones = (texto.match(/\(\d{2}\)\s?\d{4,5}-?\d{4}/g) || []).filter((t) => /[1-9]/.test(t)).length;
+    check(`[lgpd] ${arquivo}: telefone zerado`, () => assert.strictEqual(fones, 0, `${fones} telefone(s)`));
   }
 }
 
